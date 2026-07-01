@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>My Graph</title>
+		<style>
+			body {
+				margin: 0;
+			    padding: 0;
+			    display: flex;
+			    height: 100vh;
+			    font-family: Arial, sans-serif;
+			}
+			#left-frame {
+			    width: 25%;
+			    height: 100%;
+			    border: none;
+			}
+			#center-frame {
+			    width: 50%;
+			    height: 100%;
+			    border: none;
+			}
+			#right-frame {
+			    width: 25%;
+			    height: 100%;
+			    border: none;
+			}     
+	    </style>
+	</head>
+	<body>
+		<iframe id="left-frame" name="leftPanel" src="/app/form.html" frameborder="0"></iframe>
+		<iframe id="center-frame" name="mainGraphPanel" src="/app/graph.html"></iframe>
+		<iframe id="right-frame" name="tablePanel" src="/app/temp.html" frameborder="0"></iframe>
+	</body>
+</html>
+		

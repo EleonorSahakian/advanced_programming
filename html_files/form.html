@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 15px;
+            background-color: #f4f4f9;
+        }
+        h3 {
+            color: #333;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-group">
+    <h3>Load configuration</h3>
+
+    <!-- User chooses a file -->
+    <label for="configFile">Choose config file:</label>
+    <input type="file" id="configFile" accept=".conf">
+
+    <!-- Hidden form that sends the file content -->
+    <form action="/upload" method="POST" enctype="application/x-www-form-urlencoded" target="mainGraphPanel" id="uploadForm">
+        <textarea name="configText" id="configText" style="display:none;"></textarea>
+        <input type="submit" value="deploy" id="deployBtn">
+    </form>
+</div>
+
+<script>
+    document.getElementById("configFile").addEventListener("change", async function() {
+        const file = this.files[0];
+        if (!file) return;
+
+        const btn = document.getElementById("deployBtn");
+        btn.disabled = true;
+
+        const text = await file.text();
+        document.getElementById("configText").value = text;
+
+        btn.disabled = false;
+    });
+</script>
+
+
+
+<div class="form-group">
+        <h3>send message to Topic</h3>
+        <form action="http://localhost:8080/publish" method="GET" target="tablePanel">
+            <label for="topic">Topic name:</label>
+            <input type="text" id="topic" name="topic" placeholder="for example: A" required>
+
+            <label for="message">Message:</label>
+            <input type="text" id="message" name="message" placeholder="for example: 5.0" required>
+
+            <input type="submit" value="Send">
+        </form>
+    </div>
+
+</body>
+</html>
